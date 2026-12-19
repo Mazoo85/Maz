@@ -1,0 +1,17 @@
+{
+  "name": "Weather Week",
+  "short_name": "Weather",
+  "description": "The weather where you are, the next seven days, and what changed in the forecast since you last looked.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a6fc4",
+  "theme_color": "#2a6fc4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
