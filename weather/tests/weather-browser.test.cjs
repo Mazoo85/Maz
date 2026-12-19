@@ -8,7 +8,12 @@ const assert = require('assert');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const pw = require('playwright');
+let pw = null;
+// Same Playwright the repo's other browser suites use (music/tests).
+for (const spec of ['playwright', path.join(__dirname, '..', '..', 'music', 'tests', 'node_modules', 'playwright')]) {
+  try { pw = require(spec); break; } catch (e) { /* next */ }
+}
+if (!pw) { console.error('Playwright is not installed. Run: npm --prefix music/tests install'); process.exit(2); }
 const { make, WEEK } = require('./fixture.js');
 
 const ROOT = path.join(__dirname, '..');

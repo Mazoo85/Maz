@@ -29,9 +29,11 @@ jobs:
       - name: Read a live forecast
         run: node weather/tests/weather-live.test.js
       - name: Install Playwright
-        run: |
-          npm install --no-save --no-package-lock playwright@1.49.1
-          npx playwright install --with-deps chromium webkit
+        working-directory: music/tests
+        run: npm install --no-audit --no-fund
+      - name: Install WebKit and Chromium
+        working-directory: music/tests
+        run: npx playwright install --with-deps webkit chromium
       - name: As an Android phone (Chromium)
         run: node weather/tests/weather-browser.test.cjs
       - name: As an iPhone (WebKit)
