@@ -26,6 +26,8 @@ jobs:
           node-version: "22"
       - name: Logic tests
         run: node weather/tests/weather-logic.test.js
+      - name: Read a live forecast
+        run: node weather/tests/weather-live.test.js
       - name: Install Playwright
         run: |
           npm install --no-save --no-package-lock playwright@1.49.1

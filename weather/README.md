@@ -64,7 +64,7 @@ to get your forecast. Settings, the last report and the change history are kept 
 | `js/logic.js` | Pure logic: the request, reading the answer, the change list, wording, units. Runs in the page, the service worker and Node |
 | `js/app.js` | Location, checking on a timer, drawing, settings, notifications |
 | `sw.js` | Offline copy of the app and the Android background check |
-| `tests/` | `weather-logic.test.js` (plain Node), `weather-browser.test.cjs` (Playwright as a phone, with recorded weather) |
+| `tests/` | `weather-logic.test.js` (plain Node), `weather-live.test.js` (reads a real forecast), `weather-browser.test.cjs` (Playwright as a phone, with recorded weather) |
 
 ```sh
 node weather/tests/weather-logic.test.js
