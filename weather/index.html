@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weather Week</title>
+<meta name="description" content="Weather Week: the weather where you are, the next seven days, and what changed in the forecast since you last looked.">
+<meta name="theme-color" content="#2a6fc4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Weather Week">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="sky-partly-day">
+<div class="sky" aria-hidden="true"></div>
+
+<main id="app">
+  <header class="top">
+    <div class="where">
+      <h1 id="place">Your location</h1>
+      <p id="status" class="status" aria-live="polite">Finding you…</p>
+    </div>
+    <button id="refresh" class="round" aria-label="Check now" title="Check now">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+    </button>
+    <button id="openSettings" class="round" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </header>
+
+  <!-- Shown until the first report arrives, or when location is off. -->
+  <section id="gate" class="gate">
+    <img src="icons/partly-cloudy-day.svg" alt="" width="180" height="180">
+    <h2 id="gateTitle">Getting your forecast</h2>
+    <p id="gateText">Weather Week uses your phone's location to show the weather right where you are.</p>
+    <button id="gateBtn" class="primary" hidden>Use my location</button>
+  </section>
+
+  <div id="report" hidden>
+    <section class="now">
+      <img id="nowIcon" class="nowIcon" src="icons/not-available.svg" alt="" width="220" height="220">
+      <div class="nowText">
+        <p id="nowTemp" class="nowTemp">–</p>
+        <p id="nowLabel" class="nowLabel">–</p>
+        <p id="nowRange" class="nowRange">–</p>
+      </div>
+    </section>
+
+    <section class="lines">
+      <p id="soon" class="soon"></p>
+      <p id="week" class="weekLine"></p>
+    </section>
+
+    <section id="alerts" class="alerts" hidden></section>
+
+    <section class="card" id="changesCard">
+      <div class="cardHead">
+        <h2>Forecast changes</h2>
+        <span id="changesWhen" class="muted"></span>
+      </div>
+      <ul id="changes" class="changes"></ul>
+      <details id="olderWrap" hidden>
+        <summary>Earlier changes</summary>
+        <div id="older"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="cardHead">
+        <h2>Next 24 hours</h2>
+        <span class="arrows">
+          <button id="hPrev" class="mini" aria-label="Earlier hours">‹</button>
+          <button id="hNext" class="mini" aria-label="Later hours">›</button>
+        </span>
+      </div>
+      <div id="hours" class="hours" tabindex="0" aria-label="Hourly forecast"></div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead">
+        <h2>The week ahead</h2>
+        <span class="muted">Tap a day for details</span>
+      </div>
+      <ul id="days" class="days"></ul>
+    </section>
+
+    <section class="details" id="details"></section>
+
+    <footer class="foot">
+      <p id="footStatus"></p>
+      <p>Forecast by <a href="https://open-meteo.com/">Open-Meteo</a> · Alerts (US) by the <a href="https://www.weather.gov/">National Weather Service</a> · Place names by <a href="https://www.bigdatacloud.com/">BigDataCloud</a> · Icons: <a href="https://github.com/basmilius/weather-icons">Meteocons</a> by Bas Milius</p>
+    </footer>
+  </div>
+</main>
+
+<dialog id="settings" class="sheet">
+  <form method="dialog" id="settingsForm">
+    <h2>Settings</h2>
+
+    <fieldset>
+      <legend>Temperature</legend>
+      <div class="seg">
+        <input type="radio" name="units" id="uF" value="F"><label for="uF">°F, mph, inches</label>
+        <input type="radio" name="units" id="uC" value="C"><label for="uC">°C, km/h, mm</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Check for a new report every</legend>
+      <div class="seg">
+        <input type="radio" name="every" id="e10" value="10"><label for="e10">10 min</label>
+        <input type="radio" name="every" id="e15" value="15"><label for="e15">15 min</label>
+        <input type="radio" name="every" id="e30" value="30"><label for="e30">30 min</label>
+        <input type="radio" name="every" id="e60" value="60"><label for="e60">1 hour</label>
+      </div>
+      <p class="hint">It also checks every time you open the app.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tell me when the forecast changes</legend>
+      <label class="switch"><input type="checkbox" id="notify"><span>Notifications</span></label>
+      <p class="hint" id="notifyHint"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your location</legend>
+      <p class="hint">Your location is read from your phone each time the app checks, and is sent only to the weather and place-name services to get your forecast. Nothing is stored anywhere but this phone.</p>
+      <button type="button" id="clearHistory" class="ghost">Clear the change history</button>
+    </fieldset>
+
+    <button class="primary" value="close">Done</button>
+  </form>
+</dialog>
+
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
